@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sakhshi</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ---------- PAGE 1 ---------- */
+    .page1 {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #ffdde1, #c2e9fb);
+      text-align: center;
+    }
+
+    .page1 h1 {
+      color: #ff4081;
+      font-size: clamp(24px, 6vw, 36px);
+      margin-bottom: 20px;
+    }
+
+    .open-btn {
+      padding: 14px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4081;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    /* ---------- PAGE 2 ---------- */
+    .page2 {
+      min-height: 100vh;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #ffd1dc, #c2e9fb);
+      position: relative;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      border-radius: 22px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: popIn 0.9s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      font-size: clamp(22px, 5.5vw, 30px);
+      color: #ff4081;
+      margin: 0 0 8px;
+    }
+
+    h2 {
+      color: #7b2cff;
+      font-size: clamp(18px, 4.5vw, 22px);
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #444;
+      font-size: clamp(14px, 4vw, 16px);
+      line-height: 1.6;
+    }
+
+    .friend {
+      margin-top: 18px;
+      color: #ff4081;
+      font-weight: bold;
+      font-size: clamp(14px, 4vw, 16px);
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 8px;
+      height: 8px;
+      opacity: 0.8;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="page1" id="page1">
+    <h1>🎁 A Small Surprise 🎁</h1>
+    <button class="open-btn" onclick="openCard()">Open Card</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page2" id="page2">
+
+    <div class="card">
+      <div id="surprise" style="display:none;font-size:clamp(18px,5vw,22px);color:#ff4081;margin-bottom:10px;">
+        🎂 Once Again Happy Birthday! 🎉
+      </div>
+
+      <h1>🎉 Happy Birthday 🎉</h1>
+      <h2>Sakhshi 😊</h2>
+
+      <p>
+        Dear Sakhshi,<br><br>
+        Aaj ka din sirf tumhare liye hai ✨<br>
+        tum ek amazing friend rahi ho 📚😊<br>
+        Saath me hasi, masti, yaadein aur
+        bahut saari sharartein judi hui hain 😄<br><br>
+        Wish hai ki tumhari life hamesha
+        khushiyon, success aur confidence se bhari rahe 💫
+      </p>
+
+      <p class="friend">— From your best friend 🤍</p>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-happy.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function openCard() {
+      document.getElementById('page1').style.display = 'none';
+      document.getElementById('page2').style.display = 'flex';
+
+      setTimeout(() => {
+        const surprise = document.getElementById('surprise');
+        if (surprise) surprise.style.display = 'block';
+      }, 1200);
+    }
+
+    // Confetti
+    const colors = ['#ff4081', '#7b2cff', '#ffd700', '#00c853', '#ff6f00'];
+    for (let i = 0; i < 40; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      document.body.appendChild(confetti);
+    }
+  </script>
+
+</body>
+</html>
